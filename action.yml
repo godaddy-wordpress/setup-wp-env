@@ -50,7 +50,7 @@ runs:
       if: ${{ '' != inputs.core }}
       shell: bash
       run: |
-        WP_ENV_CONFIG=$(jq -cr '.core = "${{ inputs.core }}"' <<< "$WP_ENV_CONFIG")
+        WP_ENV_CONFIG=$(jq -cr --argjson core "${{ inputs.core }}" '.core = $core' <<< "$WP_ENV_CONFIG")
         echo "WP_ENV_CONFIG=$WP_ENV_CONFIG" >> $GITHUB_ENV
 
     - name: Set the PHP version
