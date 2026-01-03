@@ -88,9 +88,13 @@ runs:
         WP_ENV_CONFIG=$(jq -cr '.mappings = ${{ inputs.mappings }}' <<< "$WP_ENV_CONFIG")
         echo "WP_ENV_CONFIG=$WP_ENV_CONFIG" >> $GITHUB_ENV
 
-    - name: Create .wp-env.override.json
+    - name: Create .wp-env.override.json and print it
       shell: bash
       run: jq -c . > .wp-env.override.json <<< "$WP_ENV_CONFIG"
+
+    - name: Print generated .wp-env.override.json
+      shell: bash
+      run: jq . .wp-env.override.json
 
     - name: Start wp-env
       shell: bash
